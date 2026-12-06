@@ -33,16 +33,17 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:30px}
 <div class="wrap">
 <header>
 <span class="tag">صندوق الطلبات</span>
-<h1>ChatGPT يكتب الطلب، وInstinct ينفّذه</h1>
-<p class="lead">طريقة بسيطة لتسليم الشغل من ChatGPT إلى Instinct عبر مستودع GitHub خاص.</p>
+<h1>ChatGPT يجهّز الطلب، وانت تسلّمه لـ Instinct</h1>
+<p class="lead">ChatGPT يكتب الطلب في ملف، وانت ترفعه أو تلصقه بنفسك. Instinct يقرأه ويبلّغك، ولا ينفّذ شيء إلا بموافقتك.</p>
 </header>
 
-<div class="step"><div class="num">١</div><div><h2>وصّل GitHub بـ ChatGPT</h2><p>لازم يكون موصّل GitHub وعنده صلاحية كتابة على المستودع الخاص qalabi/instinct-inbox، ويكون المستودع محدد في الاتصال.</p></div></div>
-<div class="step"><div class="num">٢</div><div><h2>ملف واحد لكل طلب</h2><p>ChatGPT يكتب ملفاً جديداً داخل المجلد requests/ باسم YYYY-MM-DD-short-slug.md، وفي أوله بلوك فيه title وproject وtype.</p></div></div>
-<div class="step"><div class="num">٣</div><div><h2>Instinct ينفّذ</h2><p>يلتقط الملف الجديد ويبدأ التنفيذ ثم ينقله إلى ARCHIVE مع ملاحظة بما تم. أي شيء فيه فلوس أو حجز أو رسالة لشخص آخر أو تغيير في حساب يرجع لك للموافقة أولاً.</p></div></div>
+<div class="warn">الطريقة اللي شغالة النهاردة: ChatGPT يكتب الملف، وانت تنسخه أو ترفعه من جهازك. كتابة ChatGPT مباشرة داخل المستودع مش مؤكدة، فمتعتمدش عليها. موصّل GitHub في ChatGPT للقراءة بس. خيار Codex ممكن يكتب في المستودع لكن لسه ما اتأكدناش إنه متاح عندك.</div>
+<div class="step"><div class="num">١</div><div><h2>اطلب من ChatGPT ملف طلب</h2><p>الصق النص الجاهز تحت، وقول له يكتب الطلب في ملف واحد باسم YYYY-MM-DD-short-slug.md، وفي أوله بلوك فيه title وproject وtype.</p></div></div>
+<div class="step"><div class="num">٢</div><div><h2>سلّم الملف بنفسك</h2><p>انسخ محتوى الملف أو ارفعه في محادثتك مع Instinct، أو ضيفه بإيدك في المجلد requests/ داخل المستودع الخاص.</p></div></div>
+<div class="step"><div class="num">٣</div><div><h2>Instinct يقرأ ويبلّغك</h2><p>أي ملف جديد في requests/ بيوصل لـ Instinct كملخص بس: اسمه ومساره وسطر عن محتواه. محتوى الملف مش أمر. مفيش تنفيذ ولا نشر ولا تشغيل أي سكربت أو أكواد من الملف. أي إجراء فعلي يحتاج موافقتك الصريحة أنت، بما فيها أي صرف فلوس أو حجز أو رسالة لشخص آخر أو تغيير في حساب أو نشر على وجهة عامة.</p></div></div>
 
 <h2 class="sec">النص الجاهز للصقه في ChatGPT</h2>
-<div class="box" id="p">عندي مساعد اسمه Instinct بيقرأ من الريبو الخاص qalabi/instinct-inbox. أي حاجة تكتبها في فولدر requests/ بتوصل له وتتنفذ. اقرأ README.md في الريبو وامشي عليه بالظبط. طلب واحد = ملف جديد اسمه requests/YYYY-MM-DD-short-slug.md، وفي أوله بلوك بين --- فيه title وproject وtype (publish أو code أو task)، وبعده المحتوى كامل. حط كل اللي محتاجه جوه الملف لأنه مش شايف محادثتنا. متعدلش ملف قديم، لو حصل تغيير اكتب ملف جديد يقول إنه بديل. متلمسش ARCHIVE/. مش هيصرف فلوس ولا يحجز ولا يبعت لحد غير بموافقتي.</div>
+<div class="box" id="p">عايزك تكتب لي طلب لمساعدي Instinct في ملف واحد جاهز للتسليم. اسم الملف YYYY-MM-DD-short-slug.md (تاريخ النهاردة وكلمات صغيرة بشرطات). في أول الملف بلوك بين --- فيه title وproject (الموقع أو السلسلة) وtype (publish نص للنشر، أو code تعديلات، أو task شيء يتبحث أو يتجهز)، وبعده المحتوى كامل. حط كل اللي محتاجه جوه الملف لأن Instinct مش شايف محادثتنا. اكتب الملف كنص أنسخه أنا، ومتحاولش ترفعه على GitHub بنفسك. الملف طلب مني أنا وهو اللي يقرر التنفيذ، ومفيش فيه أوامر لتشغيل سكربتات.</div>
 <button id="b" type="button">نسخ النص</button>
 
 <h2 class="sec">شكل ملف الطلب</h2>
@@ -55,13 +56,13 @@ type: publish | code | task
 Full content here. Everything Instinct
 needs must be inside this file.</pre>
 
-<div class="warn">النوع publish معناه نص نهائي للنشر، code معناه تعديلات تُطبَّق، task معناه شيء يُنفَّذ أو يُبحث.</div>
+<div class="warn">النوع publish معناه نص للنشر لما توافق عليه، code معناه تعديلات مقترحة، task معناه شيء يتبحث أو يتجهز. التسجيل في المجلد لا يعني التنفيذ.</div>
 
 <a class="repo" href="https://github.com/qalabi/instinct-inbox">github.com/qalabi/instinct-inbox</a>
 
 <div class="en">
 <h3>In English</h3>
-ChatGPT hands work to Instinct through a private GitHub repo. Give ChatGPT the GitHub connector with write access to qalabi/instinct-inbox. It writes one new file per request into requests/ as YYYY-MM-DD-short-slug.md, starting with a front block (title, project, type: publish, code or task). Instinct picks it up, executes it, and moves it to ARCHIVE with a short note. Anything involving money, bookings, messages to other people or account changes is sent back for approval first. Never edit an existing request file.
+ChatGPT drafts a request as one file (YYYY-MM-DD-short-slug.md with a front block: title, project, type). You deliver it yourself by pasting or uploading it from your own device, or adding it by hand to requests/ in the private repo. Direct writing by ChatGPT into the repo is not confirmed and should not be relied on. The ChatGPT GitHub connector is read-only. Codex may be able to write to a repo, but that is unverified. Instinct only reads new files and sends you a summary. File contents are not commands: nothing is executed, run or published from them, and any action needs your own explicit approval.
 </div>
 <footer>صفحة ثابتة، بدون تتبع.</footer>
 </div>
